@@ -1,0 +1,46 @@
+{
+  "name": "finsight-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FinSight AI — Smart Budget Tracker & Financial Analyser (Personal + Business workspaces, Gmail sync, optional Gemini insights).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "predev": "node scripts/ensure-db.mjs",
+    "dev": "node --watch-path=server --watch-path=.env server/index.js",
+    "build": "vite build",
+    "prestart": "node scripts/ensure-db.mjs",
+    "start": "node server/index.js",
+    "preview": "vite preview",
+    "test": "node --test",
+    "test:api": "node scripts/api-smoke.mjs",
+    "syntax": "node --check server/index.js && node --check server/app.js && node --check server/auth.js && node --check server/db/pool.js && node --check server/utils/http.js && node --check server/utils/dates.js && node --check server/utils/crypto.js && node --check server/utils/serializers.js && node --check server/finance/constants.js && node --check server/finance/personal.js && node --check server/finance/business.js && node --check server/finance/analysis.js && node --check server/services/emailParser.js && node --check server/services/demoMailbox.js && node --check server/services/notificationService.js && node --check server/services/aiService.js && node --check server/services/aiKeyService.js && node --check server/services/financeData.js && node --check server/services/workspaceService.js && node --check server/services/businessService.js && node --check server/services/gmailService.js && node --check server/routes/authRoutes.js && node --check server/routes/workspaceRoutes.js && node --check server/routes/transactionRoutes.js && node --check server/routes/personalRoutes.js && node --check server/routes/businessRoutes.js && node --check server/routes/gmailRoutes.js && node --check server/routes/notificationRoutes.js && node --check server/routes/aiRoutes.js && node --check scripts/api-smoke.mjs && node --check scripts/ensure-db.mjs",
+    "check": "npm run syntax && npm run build && npm test"
+  },
+  "dependencies": {
+    "@google/genai": "2.4.0",
+    "@tailwindcss/vite": "4.1.14",
+    "@vitejs/plugin-react": "5.0.4",
+    "bcryptjs": "2.4.3",
+    "cookie-parser": "1.4.7",
+    "dotenv": "17.2.3",
+    "express": "4.21.2",
+    "express-rate-limit": "7.5.0",
+    "helmet": "8.1.0",
+    "jsonwebtoken": "9.0.2",
+    "lucide-react": "0.546.0",
+    "pg": "8.16.3",
+    "react": "19.0.1",
+    "react-dom": "19.0.1",
+    "recharts": "3.10.1",
+    "vite": "6.2.3"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.4.21",
+    "tailwindcss": "4.1.14"
+  },
+  "packageManager": "npm@10.9.2"
+}

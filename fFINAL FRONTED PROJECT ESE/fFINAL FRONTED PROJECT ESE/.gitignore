@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vite-temp/
+
+# Local environment — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# Local database cluster (created by Start AI Finance Tracker.bat)
+PocketwiseDB/
+pgdata/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Editor
+.idea/
+
+# Built archives (never commit zips)
+*.zip

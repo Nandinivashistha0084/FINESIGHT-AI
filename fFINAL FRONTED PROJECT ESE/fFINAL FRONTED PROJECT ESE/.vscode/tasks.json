@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "▶ Start FinSight AI (DB + app)",
+      "detail": "One-click: initializes/starts the private PostgreSQL database on port 5545 (first run only), then starts the app at http://localhost:3000",
+      "type": "shell",
+      "command": "Start AI Finance Tracker.bat",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "📦 npm install",
+      "detail": "Install dependencies (only needed if node_modules is missing)",
+      "type": "shell",
+      "command": "npm.cmd install",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "✅ Run all checks (syntax + build + tests)",
+      "detail": "Backend syntax checks, production frontend build, and the 57 automated unit tests",
+      "type": "shell",
+      "command": "npm.cmd run check",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🧪 Unit tests only",
+      "detail": "57 node:test unit tests; no database required",
+      "type": "shell",
+      "command": "npm.cmd test",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔌 API smoke test (519 checkpoints)",
+      "detail": "End-to-end API verification; requires the app and PostgreSQL to be running",
+      "type": "shell",
+      "command": "node scripts/api-smoke.mjs",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🛑 Stop the database",
+      "detail": "Stops the private FinSight AI PostgreSQL instance (port 5545)",
+      "type": "shell",
+      "command": "& \"C:\\Program Files\\PostgreSQL\\18\\bin\\pg_ctl.exe\" -D \"$env:USERPROFILE\\PocketwiseDB2\" stop",
+      "problemMatcher": []
+    },
+    {
+      "label": "🔓 Free port 3000",
+      "detail": "Emergency fix for 'EADDRINUSE: address already in use' — stops any app copy already occupying port 3000 so yours can start",
+      "type": "shell",
+      "command": "Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }; Write-Output 'Port 3000 is free now.'",
+      "problemMatcher": []
+    }
+  ],
+  "defaults": {
+    "presentation": { "echo": true, "focus": false }
+  }
+}
